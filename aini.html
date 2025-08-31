@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>生日快乐，怡怡怡怡怡怡怡怡姐！</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            margin: 20px 0;
+            padding: 30px;
+        }
+        
+        header {
+            text-align: center;
+            padding: 30px 0;
+            background: linear-gradient(45deg, #ff758c 0%, #ff7eb3 100%);
+            margin: -30px -30px 30px;
+            color: white;
+            border-bottom: 5px solid #ff5e87;
+            position: relative;
+        }
+        
+        h1 {
+            font-size: 3.2rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        
+        .subtitle {
+            font-size: 1.5rem;
+            opacity: 0.9;
+            margin-bottom: 10px;
+        }
+        
+        .date {
+            font-size: 1.2rem;
+            background: rgba(255, 255, 255, 0.2);
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+        }
+        
+        .heart {
+            color: #ff5e87;
+            display: inline-block;
+            margin: 0 5px;
+            animation: pulse 1.5s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+        
+        .section {
+            margin-bottom: 40px;
+        }
+        
+        h2 {
+            color: #ff5e87;
+            border-bottom: 2px dashed #ffccd5;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            font-size: 2rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        h2 i {
+            margin-right: 10px;
+        }
+        
+        /* 照片轮播区域 */
+        .photo-slider {
+            position: relative;
+            height: 400px;
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+        }
+        
+        .slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1s ease;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .slide.active {
+            opacity: 1;
+        }
+        
+        .slider-nav {
+            text-align: center;
+            margin-top: 15px;
+        }
+        
+        .slider-dot {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            background: #ffccd5;
+            border-radius: 50%;
+            margin: 0 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .slider-dot.active {
+            background: #ff5e87;
+        }
+        
+        /* 祝福语区域 */
+        .blessing {
+            background: #fff5f7;
+            padding: 25px;
+            border-radius: 15px;
+            border-left: 5px solid #ff5e87;
+            font-size: 1.2rem;
+            line-height: 1.8;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            position: relative;
+        }
+        
+        .blessing:before {
+            content: """;
+            font-size: 5rem;
+            color: #ffccd5;
+            position: absolute;
+            top: -10px;
+            left: 10px;
+            line-height: 1;
+        }
+        
+        .blessing p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+        
+        /* 抽奖区域 */
+        .lottery-section {
+            text-align: center;
+            padding: 30px;
+            background: #f9f0f3;
+            border-radius: 15px;
+        }
+        
+        .lottery-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 40px;
+            align-items: center;
+        }
+        
+        .wheel-container {
+            position: relative;
+            width: 270px;
+            height: 270px;
+        }
+        
+        .wheel {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.15);
+            transition: transform 3s cubic-bezier(0.17, 0.67, 0.83, 0.67);
+            background: conic-gradient(
+                #ff9a9e 0% 20%, 
+                #fad0c4 20% 40%, 
+                #a1c4fd 40% 60%, 
+                #c2e9fb 60% 80%, 
+                #ffecd2 80% 100%
+            );
+        }
+        
+        .wheel-pointer {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 40px;
+            background: #ff5e87;
+            clip-path: polygon(50% 100%, 0 0, 100% 0);
+            z-index: 10;
+        }
+        
+        /* 图例样式 */
+        .legend {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            min-width: 220px;
+        }
+        
+        .legend-title {
+            font-size: 1.3rem;
+            color: #ff5e87;
+            margin-bottom: 15px;
+            text-align: center;
+            font-weight: bold;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+            padding: 8px;
+            border-radius: 8px;
+            transition: background 0.3s;
+        }
+        
+        .legend-item:hover {
+            background: #fff5f7;
+        }
+        
+        .color-box {
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+            margin-right: 12px;
+            flex-shrink: 0;
+        }
+        
+        .prize-name {
+            font-weight: 500;
+        }
+        
+        .spin-button {
+            background: linear-gradient(45deg, #ff758c 0%, #ff7eb3 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 5px 15px rgba(255, 94, 135, 0.4);
+            margin-top: 20px;
+        }
+        
+        .spin-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 94, 135, 0.6);
+        }
+        
+        .spin-button:active {
+            transform: translateY(1px);
+        }
+        
+        .result {
+            margin-top: 20px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #ff5e87;
+            min-height: 40px;
+            padding: 10px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #888;
+            font-size: 0.9rem;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .photo-slider {
+                height: 300px;
+            }
+            
+            .wheel-container {
+                width: 280px;
+                height: 280px;
+            }
+            
+            .blessing {
+                font-size: 1.1rem;
+                padding: 20px 15px 20px 25px;
+            }
+            
+            .lottery-container {
+                flex-direction: column;
+                gap: 30px;
+            }
+            
+            .legend {
+                width: 100%;
+                max-width: 280px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>怡姐生日快乐！<span class="heart">❤</span></h1>
+            <div class="subtitle">愿这个特别的日子充满欢笑与惊喜</div>
+            <div class="date"><i class="fas fa-calendar-alt"></i> 特别为你准备 · 2025.8.31</div>
+        </header>
+        
+        <div class="section">
+            <h2><i class="fas fa-images"></i> 我们的美好时光</h2>
+            <div class="photo-slider">
+                <div class="slide active" style="background-image: url('https://i.postimg.cc/k4tB2gKh/4ece75d4040cd720b25eb61b5ccb68e4.jpg')"></div>
+                <div class="slide" style="background-image: url('https://i.postimg.cc/8cRcbXyR/17c826a80155f9fb5fdea1dd8993734b.jpg')"></div>
+                <div class="slide" style="background-image: url('https://i.postimg.cc/9XZDVzWD/4653ecb0a4163c8018846801b831f44b.jpg')"></div>
+                <div class="slide" style="background-image: url('https://i.postimg.cc/tJQ7WGzR/e6183ebc31ef23203bce59328d5baf2c.jpg')"></div>
+                <div class="slide" style="background-image: url('https://i.postimg.cc/T3Y1r9nb/d4c46c3163311c0e4a092ada6f377c28.jpg')"></div>
+            </div>
+
+            <div class="slider-nav">
+                <span class="slider-dot active" data-index="0"></span>
+                <span class="slider-dot" data-index="1"></span>
+                <span class="slider-dot" data-index="2"></span>
+	<span class="slider-dot" data-index="3"></span>
+                <span class="slider-dot" data-index="4"></span>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2><i class="fas fa-heart"></i> 给你的祝福</h2>
+            <div class="blessing">
+                <p>亲爱的宝儿，24周岁生日快乐！我想对你说：</p>
+                <p>感谢你出现在我的生命中，让我因为有你的每一天都充满动力与欢笑。</p>
+	<p>希望继续和你携手走过每一个春夏秋冬，一起看日出日落。一起经历生活的酸甜苦辣，一起创造属于我们的回忆。一起走过人生的每一个阶段，相伴到老。</p>
+                <p>愿你的生日充满无尽的快乐，愿你的每个愿望都能实现，愿我们能过上平淡幸福满足的生活。我会一直陪伴在你身边，分享你的喜怒哀乐，守护你的每一个梦想。</p>
+	<p>你付出了很多，我会永远记得，永远爱你。明年找好了工作可别疏忽了我哦。</p>
+	<p>明年找好了工作可别疏忽了我哦。希望我们不会因为距离，因为时间，改变我们的爱。等我们一起开启新的生活！</p>
+                <p>爱你不仅仅是因为你是谁，更是因为我在你身边时的样子。生日快乐，我的宝贝！</p>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2><i class="fas fa-gift"></i> 生日礼物抽奖</h2>
+            <div class="lottery-section">
+                <div class="lottery-container">
+                    <div class="wheel-container">
+                        <div class="wheel-pointer"></div>
+                        <div class="wheel" id="wheel">
+                            <!-- 转盘不再有文字，只有颜色分区 -->
+                        </div>
+                    </div>
+                    
+                    <div class="legend">
+                        <div class="legend-title">奖项</div>
+                        <div class="legend-item">
+                            <div class="color-box" style="background: #ff9a9e;"></div>
+                            <div class="prize-name">一等奖</div>
+                        </div>
+                        <div class="legend-item">
+                            <div class="color-box" style="background: #fad0c4;"></div>
+                            <div class="prize-name">二等奖</div>
+                        </div>
+                        <div class="legend-item">
+                            <div class="color-box" style="background: #a1c4fd;"></div>
+                            <div class="prize-name">三等奖</div>
+                        </div>
+                        <div class="legend-item">
+                            <div class="color-box" style="background: #c2e9fb;"></div>
+                            <div class="prize-name">四等奖</div>
+                        </div>
+                        <div class="legend-item">
+                            <div class="color-box" style="background: #ffecd2;"></div>
+                            <div class="prize-name">五等奖</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="spin-button" id="spin-btn"><i class="fas fa-star"></i> 点击抽奖</button>
+                <div class="result" id="result">等待抽奖结果...</div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>用心制作 ❤ 送给最爱的怡姐 · 永远爱你的我</p>
+        </footer>
+    </div>
+
+    <script>
+        // 照片轮播功能
+        document.addEventListener('DOMContentLoaded', function() {
+            let currentSlide = 0;
+            const slides = document.querySelectorAll('.slide');
+            const dots = document.querySelectorAll('.slider-dot');
+            
+            function showSlide(n) {
+                slides.forEach(slide => slide.classList.remove('active'));
+                dots.forEach(dot => dot.classList.remove('active'));
+                
+                currentSlide = (n + slides.length) % slides.length;
+                
+                slides[currentSlide].classList.add('active');
+                dots[currentSlide].classList.add('active');
+            }
+            
+            dots.forEach(dot => {
+                dot.addEventListener('click', function() {
+                    showSlide(parseInt(this.getAttribute('data-index')));
+                });
+            });
+            
+            // 自动轮播
+            setInterval(() => {
+                showSlide(currentSlide + 1);
+            }, 5000);
+            
+            // 抽奖功能
+            const spinBtn = document.getElementById('spin-btn');
+            const wheel = document.getElementById('wheel');
+            const result = document.getElementById('result');
+            
+            const prizes = [
+                "一等奖：拍立得相机",
+                "二等奖：爱心睡衣",
+                "三等奖：小猫玩偶",
+                "四等奖：放松脚踏",
+                "五等奖：护眼喷雾"
+            ];
+            
+            let isSpinning = false;
+            
+            spinBtn.addEventListener('click', function() {
+                if (isSpinning) return;
+                
+                isSpinning = true;
+                result.textContent = "抽奖中...";
+                spinBtn.disabled = true;
+                
+                // 随机决定旋转圈数和最终位置
+                const degrees = 1800 + Math.floor(Math.random() * 1800);
+                const finalDegree = degrees % 360;
+                const prizeIndex = 4 - Math.floor(finalDegree / 72); // 计算奖项索引
+                
+                wheel.style.transform = `rotate(${degrees}deg)`;
+                
+                setTimeout(() => {
+                    result.innerHTML = `<i class="fas fa-gift"></i> 恭喜你抽中了: ${prizes[prizeIndex]}`;
+                    isSpinning = false;
+                    spinBtn.disabled = false;
+                    
+                    // 显示庆祝效果
+                    showConfetti();
+                }, 3000);
+            });
+            
+            // 简单的庆祝效果
+            function showConfetti() {
+                const confetti = document.createElement('div');
+                confetti.style.position = 'fixed';
+                confetti.style.top = '0';
+                confetti.style.left = '0';
+                confetti.style.width = '100%';
+                confetti.style.height = '100%';
+                confetti.style.zIndex = '9999';
+                confetti.style.pointerEvents = 'none';
+                confetti.innerHTML = `
+                    <style>
+                        @keyframes confettiFall {
+                            0% { transform: translateY(-100px) rotate(0deg); opacity: 1; }
+                            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+                        }
+                        .confetti-piece {
+                            position: absolute;
+                            width: 10px;
+                            height: 10px;
+                            background: #ff5e87;
+                            animation: confettiFall 2s linear forwards;
+                        }
+                    </style>
+                `;
+                
+                document.body.appendChild(confetti);
+                
+                // 创建多个彩色纸片
+                for (let i = 0; i < 50; i++) {
+                    const piece = document.createElement('div');
+                    piece.className = 'confetti-piece';
+                    piece.style.left = Math.random() * 100 + 'vw';
+                    piece.style.animationDelay = Math.random() * 2 + 's';
+                    piece.style.background = `hsl(${Math.random() * 360}, 70%, 60%)`;
+                    confetti.appendChild(piece);
+                }
+                
+                // 3秒后移除效果
+                setTimeout(() => {
+                    document.body.removeChild(confetti);
+                }, 3000);
+            }
+        });
+    </script>
+</body>
+</html>
